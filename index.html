@@ -121,6 +121,25 @@
       animation: wobble 2.8s ease-in-out infinite alternate;
     }
     .is-on .orb::after { border-color: #e8caffaa; transform: rotate(-28deg) scaleX(1.25); }
+    .satellite {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      display: grid;
+      width: 2rem;
+      aspect-ratio: 1;
+      margin: -1rem;
+      place-items: center;
+      border: 1px solid #ffffffaa;
+      border-radius: 50%;
+      color: #fff8bf;
+      background: #5842b9;
+      box-shadow: 0 0 18px #f4cbff99;
+      font-size: 1.15rem;
+      transform: translate(4.1rem, -3.8rem) rotate(12deg);
+      transition: opacity 400ms ease;
+    }
+    .is-on .satellite { animation: satellite-orbit 7s linear infinite; }
     .sparkles { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
     .sparkle {
       position: absolute;
@@ -141,6 +160,10 @@
       to { transform: translate3d(var(--drift), -125vh, 0) rotate(340deg); }
     }
     @keyframes wobble { from { translate: 0 0; } to { translate: 0 -9px; } }
+    @keyframes satellite-orbit {
+      from { transform: rotate(0deg) translateX(clamp(4.5rem, 15vw, 6.6rem)) rotate(0deg); }
+      to { transform: rotate(360deg) translateX(clamp(4.5rem, 15vw, 6.6rem)) rotate(-360deg); }
+    }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
     }
@@ -159,7 +182,7 @@
     <p class="eyebrow">a tiny experiment</p>
     <h1 id="title">Pocket universe</h1>
     <p class="subtitle" id="subtitle" aria-live="polite">There’s a whole little cosmos in here.</p>
-    <div class="orb" aria-hidden="true">🌙</div>
+    <div class="orb" aria-hidden="true">🌙<span class="satellite">✦</span></div>
     <button class="toggle" id="toggle" type="button" aria-pressed="false">Make it weird</button>
   </main>
   <script>
